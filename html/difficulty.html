@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Select Difficulty</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<h1>Select Difficulty</h1>
+
+<button onclick="start('easy')">Easy</button>
+<button onclick="start('medium')">Medium</button>
+<button onclick="start('hard')">Hard</button>
+
+<br><br>
+
+<button onclick="location.href='../index.html'">Back</button>
+
+<script>
+
+function start(level){
+
+localStorage.setItem("difficulty",level);
+
+location.href="game.html";
+
+}
+
+</script>
+
+</body>
+</html>

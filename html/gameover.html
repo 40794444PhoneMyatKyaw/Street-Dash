@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game Over</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<h1>Game Over</h1>
+
+<h2>Your Score: <span id="finalScore"></span></h2>
+
+<button onclick="location.href='game.html'">Retry</button>
+<button onclick="location.href='leaderboard.html'">Leaderboard</button>
+<button onclick="location.href='../index.html'">Home</button>
+
+<script>
+
+let score=localStorage.getItem("lastScore");
+
+document.getElementById("finalScore").innerText=score;
+
+</script>
+
+</body>
+</html>

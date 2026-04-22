@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Leaderboard</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+
+/* leaderboard layout */
+
+.leaderboard-box{
+margin-top:80px;
+text-align:center;
+}
+
+/* remove bullet dots */
+
+#leaderboardList{
+list-style:none;
+padding:0;
+margin-top:30px;
+font-size:20px;
+}
+
+/* spacing between scores */
+
+#leaderboardList li{
+margin:10px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="leaderboard-box">
+
+<h1>Leaderboard</h1>
+
+<ul id="leaderboardList"></ul>
+
+<br>
+
+<button onclick="location.href='../index.html'">Back</button>
+
+</div>
+
+<script>
+
+const list = document.getElementById("leaderboardList");
+let scoresString = localStorage.getItem("scores");
+
+if(!scoresString){
+list.innerHTML = "<li>No scores yet</li>";
+}else{
+
+let players = scoresString.split("|");
+let map = {};
+
+/* keep highest score per player */
+
+players.forEach(item => {
+
+if(item.includes(":")){
+let parts = item.split(":");
+
+let name = parts[0];
+let score = parseInt(parts[1]);
+
+if(name && !isNaN(score)){
+
+if(!map[name] || score > map[name]){
+map[name] = score;
+}
+
+}
+
+}
+
+});
+
+/* convert to array */
+
+let scoreList = Object.keys(map).map(name => {
+return {name:name, score:map[name]};
+});
+
+/* sort */
+
+scoreList.sort((a,b)=>b.score-a.score);
+
+/* show top 10 */
+
+scoreList.slice(0,10).forEach(player=>{
+
+let li = document.createElement("li");
+li.textContent = player.name + " — " + player.score;
+
+list.appendChild(li);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

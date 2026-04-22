@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Racing Attack</title>
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+
+<h2>
+Score: <span id="score">0</span>
+&nbsp;&nbsp;
+Coins: <span id="coins">0</span>
+&nbsp;&nbsp;
+Shield: <span id="shield">No</span>
+</h2>
+
+<div id="countdown">3</div>
+
+<canvas id="game" width="320" height="520"></canvas>
+
+<div id="mobileControls">
+
+<button class="controlBtn" onclick="moveLeft()"><<</button>
+<button class="controlBtn" onclick="moveRight()">>></button>
+
+</div>
+
+<button onclick="location.href='../index.html'">Home</button>
+
+<script src="../js/game.js"></script>
+
+</body>
+</html>

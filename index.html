@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Street Dash</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="menu-background">
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+<div class="logo">Street Dash</div>
+
+<ul>
+
+<li onclick="location.href='html/howtoplay.html'">How To Play</li>
+<li onclick="location.href='html/leaderboard.html'">Leaderboard</li>
+<li onclick="location.href='html/settings.html'">Settings</li>
+<li onclick="location.href='html/about.html'">About</li>
+
+</ul>
+
+</nav>
+
+<!-- MAIN MENU -->
+
+<div class="menu-center">
+
+<h1 class="newgame">NEW GAME</h1>
+
+<p class="pressstart">Enter Your Name and Press Play</p>
+
+<input id="playerName" placeholder="Enter your name">
+
+<br><br>
+
+<button class="play-btn" onclick="saveName()">PLAY</button>
+
+</div>
+
+<script>
+
+function saveName(){
+
+let name=document.getElementById("playerName").value;
+
+if(name===""){
+alert("Please enter your name");
+return;
+}
+
+localStorage.setItem("playerName",name);
+
+location.href="html/difficulty.html";
+
+}
+
+</script>
+
+</body>
+</html>
